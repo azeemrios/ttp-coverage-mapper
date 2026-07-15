@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>TTP Coverage Mapper</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>🛡 TTP Coverage Mapper</h1>
+    <span id="stats" class="muted"></span>
+    <div class="header-actions">
+      <button id="select-btn">🎯 Select TTPs</button>
+      <div class="menu-wrap">
+        <button id="download-btn" class="primary">⬇ Download ▾</button>
+        <div id="download-menu" class="menu" hidden>
+          <button data-dl="xlsx">Excel workbook — rules mapped to TTPs (.xlsx)</button>
+          <button data-dl="csv">Mappings CSV (rule → technique rows)</button>
+          <button data-dl="report">Coverage report (HTML, printable)</button>
+          <button data-dl="navigator">ATT&CK Navigator layer (.json)</button>
+        </div>
+      </div>
+      <button id="clear-btn" class="ghost">Clear all</button>
+      <button id="settings-btn" class="ghost">⚙ Settings</button>
+    </div>
+  </header>
+
+  <main>
+    <aside id="left">
+      <section id="input-panel">
+        <textarea id="query-input" placeholder="Paste a SIEM detection rule or query — SPL, KQL, YARA-L, Sigma, or a raw ESCU/Sentinel YAML. Separate multiple rules with ---"></textarea>
+        <div class="input-row">
+          <button id="analyze-btn" class="primary">Analyze → map TTPs</button>
+          <label class="file-btn">Upload files
+            <input id="file-input" type="file" multiple accept=".yml,.yaml,.yaral,.spl,.kql,.txt,.conf,.xlsx,.xls,.csv" hidden />
+          </label>
+        </div>
+      </section>
+      <section id="rule-list"></section>
+    </aside>
+
+    <section id="matrix-wrap">
+      <div id="matrix"></div>
+    </section>
+
+    <aside id="detail"></aside>
+  </main>
+
+  <div id="sel-tray" hidden></div>
+
+  <dialog id="gen-modal">
+    <button class="close" id="gen-modal-close">×</button>
+    <h2 id="gen-modal-title">Starter detections</h2>
+    <p class="muted">Generated for the techniques you selected. Each is a starting point — tune index/table/field names before deploying.</p>
+    <div id="gen-modal-out"></div>
+  </dialog>
+
+  <dialog id="settings-modal">
+    <form method="dialog">
+      <h2>Settings</h2>
+      <label>Anthropic API key
+        <input id="api-key" type="password" placeholder="sk-ant-…" autocomplete="off" />
+      </label>
+      <p class="muted">Stored only in this browser's localStorage. Queries are sent directly from your browser to the Anthropic API — never to any third-party server. Without a key, mapping falls back to heuristics only.</p>
+      <label>Model
+        <select id="model-select">
+          <option value="claude-opus-4-8">Claude Opus 4.8 (best accuracy)</option>
+          <option value="claude-sonnet-5">Claude Sonnet 5 (balanced)</option>
+          <option value="claude-haiku-4-5">Claude Haiku 4.5 (fastest/cheapest)</option>
+        </select>
+      </label>
+      <div class="modal-actions">
+        <button id="settings-save" class="primary">Save</button>
+        <button value="cancel" class="ghost">Cancel</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="mapping-modal">
+    <form method="dialog">
+      <h2>Import spreadsheet</h2>
+      <p class="muted" id="mapping-info"></p>
+      <label>Rule name column
+        <select id="col-name"></select>
+      </label>
+      <label>Query / detection logic column <span class="req">(required)</span>
+        <select id="col-query"></select>
+      </label>
+      <label>Existing MITRE technique tags column <span class="muted">(optional)</span>
+        <select id="col-tags"></select>
+      </label>
+      <label>Description column <span class="muted">(optional)</span>
+        <select id="col-desc"></select>
+      </label>
+      <div class="modal-actions">
+        <button id="mapping-import" type="button" class="primary">Import rows</button>
+        <button value="cancel" class="ghost">Cancel</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="vendor/xlsx.full.min.js"></script>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

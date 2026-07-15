@@ -1,0 +1,6 @@
+# Python engine (engine/) — the browser app has no dependencies.
+# Standard library only for map_rules.py core; these add spreadsheet support
+# and rebuilding the ATT&CK catalog.
+openpyxl>=3.1        # .xlsx read/write for map_rules.py
+# The LLM layer uses urllib from the standard library (no anthropic SDK
+# dependency), authenticated with the ANTHROPIC_API_KEY environment variable.

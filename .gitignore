@@ -1,0 +1,33 @@
+# Large regenerable ATT&CK source bundle (rebuild with engine/build_attack.py)
+engine/enterprise-attack.json
+
+# Local benchmark artifacts
+benchmark/raw/
+benchmark/predictions*.json
+benchmark/hybrid_context.json
+benchmark/blind_set.json
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.swp
+
+# Scratch outputs
+*.tmp
+coverage_*.xlsx
+coverage_*.csv
+ttp_*.xlsx
+ttp_*.csv
+layer.json
+
+# Formal internal docs — kept locally, not published to the repo
+docs/SRS.md
+docs/SDD.md
+docs/USER_GUIDE.md
+docs/word/
